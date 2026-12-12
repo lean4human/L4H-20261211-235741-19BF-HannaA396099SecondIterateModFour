@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the unique series with zero constant term satisfying",
+      "id": "integer-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A(0)=0$",
+      "id": "zero-constant",
+      "lean_fragment": "PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=x+A(A(x))\\,A(A(A(x))).$$",
+      "id": "defining-equation",
+      "lean_fragment": "A = PowerSeries.X + A.subst A * PowerSeries.subst (A.subst A) A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every natural number $n>2$,",
+      "id": "index-range",
+      "lean_fragment": "∀ n : ℕ, 2 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$[x^n]A(A(x))\\equiv 0\\pmod{4}.$$",
+      "id": "second-iterate-congruence",
+      "lean_fragment": "PowerSeries.coeff n (A.subst A) % 4 = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a667359c83c4b02ff9303d376040933865cbfaab",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the full coefficient congruence for integer formal power series satisfying Hanna's defining equation and zero constant term.",
+      "credit": "Paul D. Hanna posed the third conjecture in the comments of OEIS A396099 in 2026. Trureturing proved it in Lean, as recorded in Blueprint Theorem One dot Eight.",
+      "motivation": "Hanna asks whether the generating series of OEIS A396099, composed with itself, has coefficients divisible by four in every degree greater than two.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the unique series with zero constant term satisfying\n\n$$A(x)=x+A(A(x))\\,A(A(A(x))).$$\n\nProve that for every natural number $n>2$,\n\n$$[x^n]A(A(x))\\equiv 0\\pmod{4}.$$",
+      "title": "Hanna’s second-iterate congruence for the generating series of OEIS A396099"
+    },
+    "zh": {
+      "contribution": "Lean 把 Hanna 的定义等式和常数项为零写为整系数形式幂级数的假设，并形式化该范围内每个系数的模四同余。",
+      "credit": "Paul D. Hanna 于 2026 年在 OEIS A396099 评论栏提出第三条猜想。Trureturing 给出了 Lean 证明，见 Blueprint 的第一章第八条定理。",
+      "motivation": "Hanna 在 OEIS A396099 评论栏提出，生成函数与自身复合后，所有次数大于二的系数是否都能被四整除。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ 为满足下列等式且常数项为零的唯一形式幂级数。\n\n$$A(x)=x+A(A(x))\\,A(A(A(x))).$$\n\n证明对每个满足 $n>2$ 的自然数 $n$，都有\n\n$$[x^n]A(A(x))\\equiv 0\\pmod{4}.$$",
+      "title": "Hanna 关于 OEIS A396099 生成函数第二次复合迭代的同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235741-19BF-HannaA396099SecondIterateModFour",
+  "review_scope": {
+    "boundary_cases": "The claimed range begins at degree three. The examples give the coefficients one and two at degrees one and two, respectively.",
+    "correspondence": {
+      "conclusion": "The degree selected by the natural index has integer remainder zero modulo four in the self-composition.",
+      "correspondence": "Existence and uniqueness of the normalized integer fixed point identify the named series with every series obeying the Lean hypotheses. The target uses the exact same index restriction and remainder.",
+      "definitions": "The name, Formula Two A and the examples characterize the integer series by the indeterminate plus the product of its second and third compositional iterates.",
+      "hypotheses": "The integer power series has zero constant coefficient and satisfies the displayed fixed point equation. The test degree is a natural number strictly greater than two.",
+      "reviewer": "site-review--rja8FqinAQ-xHhxE7ySjPAMkDjYpfsQfHkelStogiA",
+      "scope": "This review covers all degrees of Hanna's separately stated third conjecture within its index range. Hanna's other three conjectures have separate statements and proof coordinates.",
+      "source_statement": "The third conjecture in the comments asserts that every coefficient of the second compositional iterate above degree two vanishes modulo four."
+    },
+    "dependencies": "The target uses Mathlib. The proof adapter uses substitution associativity, the fixed generating equation and uniqueness, and Trureturing's second-iterate congruence theorem.",
+    "domains": "The coefficient ring is the integers, the indeterminate is formal, and the coefficient index is a natural number.",
+    "nonvacuity": "The fixed generating equation constructs the normalized integer series, and its uniqueness identifies the series named in the source with every admissible Lean instance.",
+    "preparer": "site-publication-a667359c83c4b02ff9303d376040933865cbfaab",
+    "reviewer": "site-review--rja8FqinAQ-xHhxE7ySjPAMkDjYpfsQfHkelStogiA",
+    "source_sha256": "23ba4ea78c5330f825fd3af1b9019176e6f4ba77f6243dc6ee22e98b791a8a9c",
+    "target_digest": "1e7d0d2e9f08af48513d84590770a14722cea42469bd8d11a16f0f5bdc33224f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Third conjecture in the Comments section of OEIS A396099.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the congruence in the third conjecture in the Comments section of OEIS A396099. The TrureTuring project proved it in Lean for the full range of indices.",
+    "revision": "a667359c83c4b02ff9303d376040933865cbfaab",
+    "sha256": "23ba4ea78c5330f825fd3af1b9019176e6f4ba77f6243dc6ee22e98b791a8a9c"
+  },
+  "source_digest": "23ba4ea78c5330f825fd3af1b9019176e6f4ba77f6243dc6ee22e98b791a8a9c",
+  "sources": {
+    "README.md": {
+      "sha256": "23ba4ea78c5330f825fd3af1b9019176e6f4ba77f6243dc6ee22e98b791a8a9c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    A = PowerSeries.X + A.subst A * PowerSeries.subst (A.subst A) A →\n    ∀ n : ℕ, 2 < n →\n      PowerSeries.coeff n (A.subst A) % 4 = 0\n",
+    "state": "preparing",
+    "target_digest": "1e7d0d2e9f08af48513d84590770a14722cea42469bd8d11a16f0f5bdc33224f"
+  },
+  "target_id": "proposition"
+}

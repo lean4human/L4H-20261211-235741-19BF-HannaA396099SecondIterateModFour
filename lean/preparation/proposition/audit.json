@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The summation starts at degree one, which supplies the same normalization as the following constant coefficient hypothesis.",
+      "clause": "integer-series",
+      "conclusion": "The coefficient congruence for the named series becomes a conclusion for each series satisfying that characterization.",
+      "definitions": "PowerSeries over the integers represents the coefficient ring and all formal degrees appearing in the source expansion.",
+      "dependencies": "The target uses Mathlib power series over the integers. The archived existence and uniqueness statements justify the named series.",
+      "hypotheses": "The series bound by the first quantifier must satisfy the zero constant coefficient and the stated fixed point equation.",
+      "nonvacuity": "Generating equation constructs an integer series, and generating unique identifies every admissible series with that witness.",
+      "quantifiers": "Lean ranges over every integer formal power series and then restricts to satisfying series with its two implications.",
+      "scope_and_credit": "Hanna defines the integer generating series in the entry name and the opening paragraph of the formula section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is fixed through the constant coefficient hypothesis and lies outside the tested degree range.",
+      "clause": "zero-constant",
+      "conclusion": "This normalization ensures the iterated compositions in the equation and coefficient assertion have their formal series meaning.",
+      "definitions": "Evaluation at zero as a formal series is exactly extraction of the coefficient of degree zero.",
+      "dependencies": "Mathlib constant coefficient expresses the normalization and supplies the substitution condition used in the proof adapter.",
+      "hypotheses": "The hypothesis requires the constant coefficient to equal zero, as both the expansion and assumptions specify.",
+      "nonvacuity": "Generating equation explicitly supplies a fixed point with zero constant coefficient over the integers.",
+      "quantifiers": "The first implication applies to the same series under the universal quantifier over integer formal power series.",
+      "scope_and_credit": "The normalization follows from the positive starting index of Hanna's generating series in the formula section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero constant coefficient makes the product start at degree at least two, and the linear coefficient of the series is one.",
+      "clause": "defining-equation",
+      "conclusion": "Under that equation the target takes the coefficient of the first product factor, which is the self-composition of the series.",
+      "definitions": "The indeterminate is PowerSeries X, the two substitution expressions give the second and third compositional iterates, and multiplication combines those factors.",
+      "dependencies": "Mathlib substitution associativity identifies the two parenthesizations of the third iterate under the zero constant coefficient hypothesis.",
+      "hypotheses": "The equation is required as an exact equality of integer series, with zero constant coefficient available from the preceding implication.",
+      "nonvacuity": "Generating equation gives a witness for this exact recurrence after unfolding iteration, and generating unique identifies every witness.",
+      "quantifiers": "The equation is a hypothesis on the same integer series throughout the ensuing universal claim about natural indices.",
+      "scope_and_credit": "Hanna states the equation in the entry name, Formula Two A, and its expanded form under Examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first covered degree is three. The source gives coefficient two at degree two, which is outside the range.",
+      "clause": "index-range",
+      "conclusion": "The remainder condition is required throughout the resulting infinite range of natural indices.",
+      "definitions": "The index is the natural degree supplied to PowerSeries coeff for the self-composition of the generating series.",
+      "dependencies": "The theorem on the second iterate uses the identical natural index and strict inequality.",
+      "hypotheses": "The strict inequality is written with two on the left in Lean. It is imposed after the fixed series hypotheses.",
+      "nonvacuity": "The admissible range contains three and every larger natural index, and the source series exists by generating equation.",
+      "quantifiers": "Both formulations require the assertion for every natural index strictly greater than two.",
+      "scope_and_credit": "This range is stated explicitly in the third conjecture in the comments under Hanna's entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source example gives twelve at degree three, the first required degree, and gives two at degree two.",
+      "clause": "second-iterate-congruence",
+      "conclusion": "An integer is congruent to zero modulo positive four exactly when its Lean integer remainder modulo four is zero.",
+      "definitions": "Extraction at degree n is PowerSeries coeff. The argument is the second compositional iterate and has integer coefficients.",
+      "dependencies": "The fixed Trureturing theorem proves the coefficient remainder for the second iterate. The adapter uses the fixed point uniqueness result.",
+      "hypotheses": "The zero constant normalization and fixed point equation apply to the underlying series, and the index is greater than two.",
+      "nonvacuity": "The integer fixed point realizes the hypotheses, and the declared theorem treats the whole infinite range beyond degree two.",
+      "quantifiers": "The degree and the admissible integer series are the variables already bound by the preceding universal quantifiers.",
+      "scope_and_credit": "Hanna poses the third conjecture in the OEIS entry, and Trureturing proves it in Blueprint Theorem One dot Eight.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "48159d5843daa46c2b4bdad6d469e53230a4e7ce8e3474dcccc441742842dc0c",
+  "repository": "lean4human/L4H-20261211-235741-19BF-HannaA396099SecondIterateModFour",
+  "reviewer_operation": "site-review--rja8FqinAQ-xHhxE7ySjPAMkDjYpfsQfHkelStogiA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS entry name, Formula Two A, and examples determine the normalized integer series and distinguish composition from multiplication. Hanna's third comment supplies a strict natural index bound and the zero residue for the self-composition. The frozen manuscript and Lean fragments cover those definitions, both hypotheses, the index quantifier, and the complete coefficient conclusion. The pinned existence and uniqueness declarations justify the correspondence between the source's named series and the universally quantified target.",
+  "source_digest": "23ba4ea78c5330f825fd3af1b9019176e6f4ba77f6243dc6ee22e98b791a8a9c",
+  "target_id": "proposition"
+}

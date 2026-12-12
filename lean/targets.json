@@ -24,6 +24,30 @@
           "value": "这一结果确定了生成函数与自身复合后所有次数大于二的系数模四的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "The claimed range begins at degree three. The examples give the coefficients one and two at degrees one and two, respectively.",
+        "correspondence": {
+          "conclusion": "The degree selected by the natural index has integer remainder zero modulo four in the self-composition.",
+          "correspondence": "Existence and uniqueness of the normalized integer fixed point identify the named series with every series obeying the Lean hypotheses. The target uses the exact same index restriction and remainder.",
+          "definitions": "The name, Formula Two A and the examples characterize the integer series by the indeterminate plus the product of its second and third compositional iterates.",
+          "hypotheses": "The integer power series has zero constant coefficient and satisfies the displayed fixed point equation. The test degree is a natural number strictly greater than two.",
+          "reviewer": "site-review--rja8FqinAQ-xHhxE7ySjPAMkDjYpfsQfHkelStogiA",
+          "scope": "This review covers all degrees of Hanna's separately stated third conjecture within its index range. Hanna's other three conjectures have separate statements and proof coordinates.",
+          "source_statement": "The third conjecture in the comments asserts that every coefficient of the second compositional iterate above degree two vanishes modulo four."
+        },
+        "dependencies": "The target uses Mathlib. The proof adapter uses substitution associativity, the fixed generating equation and uniqueness, and Trureturing's second-iterate congruence theorem.",
+        "domains": "The coefficient ring is the integers, the indeterminate is formal, and the coefficient index is a natural number.",
+        "evidence": {
+          "audit_sha256": "e6d0ea7ce0e124e6f00863bb573f1c2dee5fd5003d396bf4a71628c64e9739a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "48159d5843daa46c2b4bdad6d469e53230a4e7ce8e3474dcccc441742842dc0c"
+        },
+        "nonvacuity": "The fixed generating equation constructs the normalized integer series, and its uniqueness identifies the series named in the source with every admissible Lean instance.",
+        "preparer": "site-publication-a667359c83c4b02ff9303d376040933865cbfaab",
+        "reviewer": "site-review--rja8FqinAQ-xHhxE7ySjPAMkDjYpfsQfHkelStogiA",
+        "source_sha256": "23ba4ea78c5330f825fd3af1b9019176e6f4ba77f6243dc6ee22e98b791a8a9c",
+        "target_digest": "1e7d0d2e9f08af48513d84590770a14722cea42469bd8d11a16f0f5bdc33224f"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "a667359c83c4b02ff9303d376040933865cbfaab",
         "sha256": "23ba4ea78c5330f825fd3af1b9019176e6f4ba77f6243dc6ee22e98b791a8a9c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e7d0d2e9f08af48513d84590770a14722cea42469bd8d11a16f0f5bdc33224f"
     }
   }
